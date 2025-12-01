@@ -469,7 +469,7 @@ const Footer = () => {
               <img 
                 src="https://customer-assets.emergentagent.com/job_gls-logistics/artifacts/6peb4boh_GLS%20Logo%20Small.png" 
                 alt="GLS Car Freighters" 
-                className="h-10 w-auto"
+                className="h-16 w-auto"
               />
             </div>
             <p className="text-neutral-400 text-sm leading-relaxed mb-6">
