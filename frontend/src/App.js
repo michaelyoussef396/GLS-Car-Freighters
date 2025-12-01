@@ -21,13 +21,13 @@ const Header = () => {
   }, []);
 
   return (
-    <header className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${isScrolled ? 'bg-white/95 backdrop-blur-md shadow-md py-4' : 'bg-transparent py-6'}`}>
+    <header className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${isScrolled ? 'bg-white/95 backdrop-blur-md shadow-md py-2' : 'bg-transparent py-4'}`}>
       <div className="container mx-auto px-6 flex items-center justify-between">
         <div className="flex items-center gap-2">
           <img 
             src="https://customer-assets.emergentagent.com/job_gls-logistics/artifacts/6peb4boh_GLS%20Logo%20Small.png" 
             alt="GLS Car Freighters" 
-            className="h-20 w-auto"
+            className="h-14 md:h-16 w-auto"
           />
         </div>
 
