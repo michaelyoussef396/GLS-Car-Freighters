@@ -27,7 +27,7 @@ const Header = () => {
           <img 
             src="https://customer-assets.emergentagent.com/job_gls-logistics/artifacts/6peb4boh_GLS%20Logo%20Small.png" 
             alt="GLS Car Freighters" 
-            className="h-12 w-auto"
+            className="h-20 w-auto"
           />
         </div>
 
