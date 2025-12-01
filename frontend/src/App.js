@@ -24,29 +24,37 @@ const Header = () => {
     <header className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${isScrolled ? 'bg-white/95 backdrop-blur-md shadow-md py-4' : 'bg-transparent py-6'}`}>
       <div className="container mx-auto px-6 flex items-center justify-between">
         <div className="flex items-center gap-2">
-          <div className="w-10 h-10 bg-primary-charcoal rounded-sm flex items-center justify-center text-primary-amber font-bold text-xl font-primary">
-            G
-          </div>
-          <span className={`font-primary font-bold text-2xl tracking-tight ${isScrolled ? 'text-primary-charcoal' : 'text-white'}`}>
-            GLS<span className="text-primary-amber">.</span>
-          </span>
+          <img 
+            src="https://customer-assets.emergentagent.com/job_gls-logistics/artifacts/6peb4boh_GLS%20Logo%20Small.png" 
+            alt="GLS Car Freighters" 
+            className="h-12 w-auto"
+          />
         </div>
 
         {/* Desktop Nav */}
-        <nav className="hidden md:flex items-center gap-8">
-          {['Services', 'Network', 'Fleet Status', 'About', 'Contact'].map((item) => (
-            <a 
-              key={item} 
-              href={`#${item.toLowerCase().replace(' ', '-')}`}
-              className={`font-primary font-medium text-sm uppercase tracking-wide hover:text-primary-amber transition-colors ${isScrolled ? 'text-primary-charcoal' : 'text-white/90'}`}
-            >
-              {item}
+        <div className="hidden md:flex items-center gap-8">
+          <nav className="flex items-center gap-8">
+            {['Services', 'Network', 'Fleet Status', 'About', 'Contact'].map((item) => (
+              <a 
+                key={item} 
+                href={`#${item.toLowerCase().replace(' ', '-')}`}
+                className={`font-primary font-medium text-sm uppercase tracking-wide hover:text-primary-amber transition-colors ${isScrolled ? 'text-primary-charcoal' : 'text-white/90'}`}
+              >
+                {item}
+              </a>
+            ))}
+          </nav>
+          
+          <div className="flex items-center gap-4">
+            <a href="tel:1300457227" className={`flex items-center gap-2 font-bold transition-colors ${isScrolled ? 'text-primary-charcoal hover:text-primary-amber' : 'text-white hover:text-primary-amber'}`}>
+              <Phone size={18} />
+              <span>1300 457 227</span>
             </a>
-          ))}
-          <button className="button-primary py-2 px-6 text-sm">
-            Get Quote
-          </button>
-        </nav>
+            <button className="button-primary py-2 px-6 text-sm">
+              Get Quote
+            </button>
+          </div>
+        </div>
 
         {/* Mobile Toggle */}
         <button 
@@ -71,7 +79,11 @@ const Header = () => {
                 {item}
               </a>
             ))}
-            <button className="button-primary w-full mt-4">
+             <a href="tel:1300457227" className="flex items-center gap-2 font-bold text-primary-charcoal mt-2">
+              <Phone size={18} className="text-primary-amber" />
+              <span>1300 457 227</span>
+            </a>
+            <button className="button-primary w-full mt-2">
               Get Quote
             </button>
           </nav>
@@ -114,9 +126,9 @@ const Hero = () => {
           </p>
 
           <div className="flex flex-wrap gap-4">
-            <button className="button-primary">
+            <a href="tel:1300457227" className="button-primary inline-flex items-center justify-center">
               Start Shipping
-            </button>
+            </a>
             <button className="button-secondary border-white/20 text-white hover:bg-white hover:text-primary-charcoal">
               Track Vehicle
             </button>
@@ -150,21 +162,21 @@ const Hero = () => {
             <p className="text-sm text-neutral-400 mt-1">Get an instant quote for your transport</p>
           </div>
 
-          <form className="space-y-4">
+          <form className="space-y-4" action="mailto:laimahptyltd@yahoo.com.au" method="post" encType="text/plain">
             <div className="grid grid-cols-2 gap-4">
               <div className="space-y-2">
                 <Label className="text-neutral-300 text-xs uppercase tracking-wider">Pickup</Label>
-                <Input placeholder="Postcode or Suburb" className="bg-primary-charcoal/50 border-neutral-700 text-white placeholder:text-neutral-500 focus:border-primary-amber" />
+                <Input name="pickup" placeholder="Postcode or Suburb" className="bg-primary-charcoal/50 border-neutral-700 text-white placeholder:text-neutral-500 focus:border-primary-amber" />
               </div>
               <div className="space-y-2">
                 <Label className="text-neutral-300 text-xs uppercase tracking-wider">Dropoff</Label>
-                <Input placeholder="Postcode or Suburb" className="bg-primary-charcoal/50 border-neutral-700 text-white placeholder:text-neutral-500 focus:border-primary-amber" />
+                <Input name="dropoff" placeholder="Postcode or Suburb" className="bg-primary-charcoal/50 border-neutral-700 text-white placeholder:text-neutral-500 focus:border-primary-amber" />
               </div>
             </div>
 
             <div className="space-y-2">
               <Label className="text-neutral-300 text-xs uppercase tracking-wider">Vehicle Type</Label>
-              <Select>
+              <Select name="vehicle_type">
                 <SelectTrigger className="bg-primary-charcoal/50 border-neutral-700 text-white">
                   <SelectValue placeholder="Select vehicle type" />
                 </SelectTrigger>
@@ -178,9 +190,12 @@ const Hero = () => {
             </div>
 
             <div className="pt-4">
-              <button type="button" className="w-full button-primary flex items-center justify-center gap-2">
+              <button type="submit" className="w-full button-primary flex items-center justify-center gap-2">
                 Calculate Estimate <ChevronRight size={16} />
               </button>
+              <p className="text-center mt-3 text-xs text-neutral-400">
+                Or call us directly at <a href="tel:1300457227" className="text-primary-amber hover:underline">1300 457 227</a>
+              </p>
             </div>
           </form>
           
@@ -313,7 +328,7 @@ const WhyChoose = () => {
         <div className="grid lg:grid-cols-2 gap-16 items-center">
           <div>
             <span className="text-mono text-primary-amber mb-2 block">SINCE 2011</span>
-            <h2 className="heading-2 text-white mb-6">Why Choose GLS?</h2>
+            <h2 className="heading-2 text-white mb-6">Why Choose GLS Car Freighters?</h2>
             <p className="body-large text-neutral-400 mb-8">
               We combine over a decade of industry expertise with cutting-edge logistics technology to deliver a superior transport experience.
             </p>
@@ -323,7 +338,7 @@ const WhyChoose = () => {
                 "Real-time GPS tracking for every vehicle",
                 "Fully insured door-to-door service",
                 "Specialized handling for luxury & classic cars",
-                "Dedicated support team based in Melbourne"
+                "Dedicated support team based in Campbellfield, VIC"
               ].map((item, idx) => (
                 <div key={idx} className="flex items-start gap-4">
                   <CheckCircle2 className="text-primary-amber shrink-0 mt-1" size={20} />
@@ -376,25 +391,25 @@ const Contact = () => {
             </p>
 
             <div className="space-y-6 mb-10">
-              <div className="flex items-center gap-4">
-                <div className="w-12 h-12 bg-white border border-neutral-200 rounded-sm flex items-center justify-center text-primary-amber">
+              <a href="tel:1300457227" className="flex items-center gap-4 group">
+                <div className="w-12 h-12 bg-white border border-neutral-200 rounded-sm flex items-center justify-center text-primary-amber group-hover:bg-primary-amber group-hover:text-primary-charcoal transition-colors">
                   <Phone size={20} />
                 </div>
                 <div>
                   <p className="text-sm text-neutral-500 font-medium">Call Us</p>
-                  <p className="text-lg font-bold text-primary-charcoal">1300 GLS CAR</p>
+                  <p className="text-lg font-bold text-primary-charcoal">1300 457 227</p>
                 </div>
-              </div>
+              </a>
               
-              <div className="flex items-center gap-4">
-                <div className="w-12 h-12 bg-white border border-neutral-200 rounded-sm flex items-center justify-center text-primary-amber">
+              <a href="mailto:laimahptyltd@yahoo.com.au" className="flex items-center gap-4 group">
+                <div className="w-12 h-12 bg-white border border-neutral-200 rounded-sm flex items-center justify-center text-primary-amber group-hover:bg-primary-amber group-hover:text-primary-charcoal transition-colors">
                   <Mail size={20} />
                 </div>
                 <div>
                   <p className="text-sm text-neutral-500 font-medium">Email Us</p>
-                  <p className="text-lg font-bold text-primary-charcoal">quotes@glscarfreighters.com.au</p>
+                  <p className="text-lg font-bold text-primary-charcoal break-all">laimahptyltd@yahoo.com.au</p>
                 </div>
-              </div>
+              </a>
 
               <div className="flex items-center gap-4">
                 <div className="w-12 h-12 bg-white border border-neutral-200 rounded-sm flex items-center justify-center text-primary-amber">
@@ -402,34 +417,38 @@ const Contact = () => {
                 </div>
                 <div>
                   <p className="text-sm text-neutral-500 font-medium">Head Office</p>
-                  <p className="text-lg font-bold text-primary-charcoal">Port Melbourne, VIC 3207</p>
+                  <p className="text-lg font-bold text-primary-charcoal">12 Truck City Drive, Campbellfield VIC</p>
                 </div>
+              </div>
+              
+              <div className="pt-4">
+                 <p className="text-sm text-neutral-500 font-medium">ABN: <span className="text-primary-charcoal font-bold">81 140 461 392</span></p>
               </div>
             </div>
           </div>
 
           <div className="bg-white p-8 rounded-lg border border-neutral-200 shadow-lg">
             <h3 className="heading-3 text-xl mb-6 text-primary-charcoal">Send us a message</h3>
-            <form className="space-y-4">
+            <form className="space-y-4" action="mailto:laimahptyltd@yahoo.com.au" method="post" encType="text/plain">
               <div className="grid grid-cols-2 gap-4">
                 <div className="space-y-2">
                   <Label>First Name</Label>
-                  <Input className="input-field" placeholder="John" />
+                  <Input name="first_name" className="input-field" placeholder="John" />
                 </div>
                 <div className="space-y-2">
                   <Label>Last Name</Label>
-                  <Input className="input-field" placeholder="Doe" />
+                  <Input name="last_name" className="input-field" placeholder="Doe" />
                 </div>
               </div>
               <div className="space-y-2">
                 <Label>Email</Label>
-                <Input className="input-field" type="email" placeholder="john@example.com" />
+                <Input name="email" className="input-field" type="email" placeholder="john@example.com" />
               </div>
               <div className="space-y-2">
                 <Label>Message</Label>
-                <textarea className="input-field min-h-[120px]" placeholder="Tell us about your transport needs..."></textarea>
+                <textarea name="message" className="input-field min-h-[120px]" placeholder="Tell us about your transport needs..."></textarea>
               </div>
-              <button type="button" className="button-primary w-full">
+              <button type="submit" className="button-primary w-full">
                 Send Message
               </button>
             </form>
@@ -447,16 +466,16 @@ const Footer = () => {
         <div className="grid md:grid-cols-4 gap-12 mb-16">
           <div className="col-span-1 md:col-span-1">
             <div className="flex items-center gap-2 mb-6">
-              <div className="w-8 h-8 bg-white rounded-sm flex items-center justify-center text-primary-charcoal font-bold text-lg font-primary">
-                G
-              </div>
-              <span className="font-primary font-bold text-xl tracking-tight">
-                GLS<span className="text-primary-amber">.</span>
-              </span>
+              <img 
+                src="https://customer-assets.emergentagent.com/job_gls-logistics/artifacts/6peb4boh_GLS%20Logo%20Small.png" 
+                alt="GLS Car Freighters" 
+                className="h-10 w-auto"
+              />
             </div>
             <p className="text-neutral-400 text-sm leading-relaxed mb-6">
               Australia's premier vehicle logistics provider. Delivering industrial precision with digital innovation since 2011.
             </p>
+            <p className="text-xs text-neutral-500 font-mono mb-4">ABN: 81 140 461 392</p>
             <div className="flex gap-4">
               {/* Social placeholders */}
               <div className="w-8 h-8 bg-white/10 rounded-full flex items-center justify-center hover:bg-primary-amber hover:text-primary-charcoal transition-colors cursor-pointer">
@@ -482,13 +501,20 @@ const Footer = () => {
           </div>
 
           <div>
-            <h4 className="text-white font-bold mb-6 font-primary">Company</h4>
-            <ul className="space-y-3 text-sm text-neutral-400">
-              <li><a href="#" className="hover:text-primary-amber transition-colors">About Us</a></li>
-              <li><a href="#" className="hover:text-primary-amber transition-colors">Careers</a></li>
-              <li><a href="#" className="hover:text-primary-amber transition-colors">News & Insights</a></li>
-              <li><a href="#" className="hover:text-primary-amber transition-colors">Contact</a></li>
-              <li><a href="#" className="hover:text-primary-amber transition-colors">Privacy Policy</a></li>
+            <h4 className="text-white font-bold mb-6 font-primary">Contact</h4>
+            <ul className="space-y-4 text-sm text-neutral-400">
+              <li className="flex items-start gap-3">
+                <MapPin size={18} className="text-primary-amber shrink-0 mt-1" />
+                <span>12 Truck City Drive,<br />Campbellfield VIC</span>
+              </li>
+              <li className="flex items-center gap-3">
+                <Phone size={18} className="text-primary-amber shrink-0" />
+                <a href="tel:1300457227" className="hover:text-primary-amber transition-colors">1300 457 227</a>
+              </li>
+              <li className="flex items-center gap-3">
+                <Mail size={18} className="text-primary-amber shrink-0" />
+                <a href="mailto:laimahptyltd@yahoo.com.au" className="hover:text-primary-amber transition-colors break-all">laimahptyltd@yahoo.com.au</a>
+              </li>
             </ul>
           </div>
 
