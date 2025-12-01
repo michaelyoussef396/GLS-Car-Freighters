@@ -95,7 +95,7 @@ const Header = () => {
 
 const Hero = () => {
   return (
-    <section className="relative min-h-screen flex items-center pt-20 overflow-hidden bg-primary-charcoal">
+    <section className="relative min-h-screen flex items-center pt-32 md:pt-40 overflow-hidden bg-primary-charcoal">
       {/* Background Image with Overlay */}
       <div className="absolute inset-0 z-0">
         <img 
